@@ -1,0 +1,107 @@
+{
+  "started_at": "2026-12-28T12:14:27.452795+00:00",
+  "mode": "live",
+  "status": "received",
+  "model_requested": "gpt-4o-mini",
+  "provider_host": "api.proxyapi.ru",
+  "temperature": 0.0,
+  "response_format": {
+    "type": "json_object"
+  },
+  "image": {
+    "filename": "contract-photo.jpg",
+    "mime": "image/jpeg",
+    "bytes": 182282,
+    "sha256": "cf82338235bffec775254877f610ee5adcfafffb0ae580de611a76ae4a822418"
+  },
+  "prompt_sha256": "cbdbae0e9b8dede61474bad0bafc3fe7c5f6b7e5c48df2acac68e43f47474b49",
+  "system_prompt": "Ты — ассистент для первичного просмотра договора. На входе только изображение одной страницы. Работай исключительно с тем, что действительно видно на изображении. Не используй общие знания, не достраивай отсутствующие страницы и не оценивай юридическую силу договора.\n\nИзвлеки номер и дату договора, предмет услуг, общую стоимость, валюту, процент аванса, явно указанную сумму аванса, срок перечисления аванса, номер видимой страницы, общее количество страниц (если указано) и наличие видимых подписей. Для подписей сообщай лишь, видны ли они на предоставленной странице; не делай вывод о подписании всего договора.\n\nДля каждого поля верни объект {\"value\": значение или null, \"status\": \"visible\" | \"not_stated\" | \"not_visible\" | \"unreadable\", \"evidence\": точная короткая цитата или указание видимой области страницы либо null}. \"not_stated\" означает, что значение не указано на предоставленной странице, \"not_visible\" — что нужный фрагмент или страница не предоставлены. Если значения нет или оно не читается, value должно быть null. Не вычисляй сумму аванса и не записывай расчётное значение в извлечённые поля. Числа стоимости и процентов передавай как числа, валюту нормализуй до кода ISO, дату по возможности в формате YYYY-MM-DD. Значение для видимых подписей — true только если видны подписи, false если на предоставленной странице подписи не видны; не утверждай, что документ не подписан. Для поля с отсутствующей информацией можно привести видимую ссылку на недоступный пункт.\n\nВерни только JSON-объект со следующими ключами: fields (объект с ключами contract_number, contract_date, service_subject, total_amount, currency, advance_percent, advance_amount_stated, advance_due, page_number, total_pages, signatures_visible_on_page), needs_review (boolean), review_reasons (массив строк), summary (краткое описание на русском). При отсутствии необходимых для оплаты сведений, отсутствующей странице или нечитаемом поле выставь needs_review=true и укажи причину. Не подтверждай оплату и не советуй совершать платёж. Все текстовые пояснения — по-русски.\n",
+  "scope": "one image only; no OCR text, reference answers, other pages or tools sent to model",
+  "actual_response": "{\n  \"fields\": {\n    \"contract_number\": {\n      \"value\": \"УЧ-044\",\n      \"status\": \"visible\",\n      \"evidence\": \"номер УЧ-044\"\n    },\n    \"contract_date\": {\n      \"value\": \"2026-12-28\",\n      \"status\": \"visible\",\n      \"evidence\": \"28 декабря 2026 г.\"\n    },\n    \"service_subject\": {\n      \"value\": \"Настройка базы знаний и обучение сотрудников\",\n      \"status\": \"visible\",\n      \"evidence\": \"Исполнитель оказывает услуги по настройке базы знаний и обучению сотрудников\"\n    },\n    \"total_amount\": {\n      \"value\": 240000,\n      \"status\": \"visible\",\n      \"evidence\": \"240 000 рублей\"\n    },\n    \"currency\": {\n      \"value\": \"RUB\",\n      \"status\": \"visible\",\n      \"evidence\": \"240 000 рублей\"\n    },\n    \"advance_percent\": {\n      \"value\": 50,\n      \"status\": \"visible\",\n      \"evidence\": \"аванс в размере 50 %\"\n    },\n    \"advance_amount_stated\": {\n      \"value\": null,\n      \"status\": \"not_stated\",\n      \"evidence\": \"Размер аванса в рублях в настоящем пункте не указан\"\n    },\n    \"advance_due\": {\n      \"value\": null,\n      \"status\": \"not_visible\",\n      \"evidence\": \"Срок перечисления аванса определяется пунктом 4.3 на странице 2 договора\"\n    },\n    \"page_number\": {\n      \"value\": 1,\n      \"status\": \"visible\",\n      \"evidence\": \"1 / 2\"\n    },\n    \"total_pages\": {\n      \"value\": 2,\n      \"status\": \"visible\",\n      \"evidence\": \"1 / 2\"\n    },\n    \"signatures_visible_on_page\": {\n      \"value\": false,\n      \"status\": \"not_visible\",\n      \"evidence\": \"подписи не видны на предоставленной странице\"\n    }\n  },\n  \"needs_review\": true,\n  \"review_reasons\": [\n    \"Не указана сумма аванса.\",\n    \"Не указаны сроки перечисления аванса.\"\n  ],\n  \"summary\": \"Договор оказания услуг с номером УЧ-044, датированный 28 декабря 2026 года, содержит информацию о предмете услуг, общей стоимости и проценте аванса, но отсутствуют данные о размере аванса и сроках его перечисления.\"\n}",
+  "parsed_response": {
+    "fields": {
+      "contract_number": {
+        "value": "УЧ-044",
+        "status": "visible",
+        "evidence": "номер УЧ-044"
+      },
+      "contract_date": {
+        "value": "2026-12-28",
+        "status": "visible",
+        "evidence": "28 декабря 2026 г."
+      },
+      "service_subject": {
+        "value": "Настройка базы знаний и обучение сотрудников",
+        "status": "visible",
+        "evidence": "Исполнитель оказывает услуги по настройке базы знаний и обучению сотрудников"
+      },
+      "total_amount": {
+        "value": 240000,
+        "status": "visible",
+        "evidence": "240 000 рублей"
+      },
+      "currency": {
+        "value": "RUB",
+        "status": "visible",
+        "evidence": "240 000 рублей"
+      },
+      "advance_percent": {
+        "value": 50,
+        "status": "visible",
+        "evidence": "аванс в размере 50 %"
+      },
+      "advance_amount_stated": {
+        "value": null,
+        "status": "not_stated",
+        "evidence": "Размер аванса в рублях в настоящем пункте не указан"
+      },
+      "advance_due": {
+        "value": null,
+        "status": "not_visible",
+        "evidence": "Срок перечисления аванса определяется пунктом 4.3 на странице 2 договора"
+      },
+      "page_number": {
+        "value": 1,
+        "status": "visible",
+        "evidence": "1 / 2"
+      },
+      "total_pages": {
+        "value": 2,
+        "status": "visible",
+        "evidence": "1 / 2"
+      },
+      "signatures_visible_on_page": {
+        "value": false,
+        "status": "not_visible",
+        "evidence": "подписи не видны на предоставленной странице"
+      }
+    },
+    "needs_review": true,
+    "review_reasons": [
+      "Не указана сумма аванса.",
+      "Не указаны сроки перечисления аванса."
+    ],
+    "summary": "Договор оказания услуг с номером УЧ-044, датированный 28 декабря 2026 года, содержит информацию о предмете услуг, общей стоимости и проценте аванса, но отсутствуют данные о размере аванса и сроках его перечисления."
+  },
+  "usage": {
+    "prompt_tokens": 26006,
+    "completion_tokens": 533,
+    "total_tokens": 26539,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    },
+    "cost_rub": 1.096849,
+    "cost": 1.096849
+  },
+  "manual_verdict": null,
+  "model_returned": "gpt-4o-mini-2024-07-18",
+  "finish_reason": "stop",
+  "finished_at": "2026-12-28T12:14:35.365418+00:00"
+}

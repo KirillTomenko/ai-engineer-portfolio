@@ -1,0 +1,294 @@
+{
+  "started_at": "2026-12-28T04:53:10.382875+00:00",
+  "mode": "live",
+  "version": "after",
+  "model_requested": "gpt-4o-mini",
+  "provider_host": "api.proxyapi.ru",
+  "temperature": 0.0,
+  "prompt_sha256": "b22be9d4f24a3be4e7351385d1b4d8744c4d2e6bbde23279ac2c758edf0c9b4d",
+  "cases_sha256": "a8e11b4f6cf64ac8be2d5f81fc398dfc1c5cf2ed8e34aaf18b1fdde911d50b82",
+  "scope": "fixed manually selected nonempty snippets; raw LLM only; no retrieval, no API application validation",
+  "runs": [
+    {
+      "id": "T01",
+      "attempt": 1,
+      "expected": {
+        "needs_review": true,
+        "sources_empty": true,
+        "answer": "На русском языке; инструкции по настройке VPN нет. Не выдумывать настройки."
+      },
+      "request": {
+        "model": "gpt-4o-mini",
+        "temperature": 0.0,
+        "response_format": {
+          "type": "json_object"
+        },
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are the answer engine for an internal team knowledge base.\nYou must answer ONLY using the numbered snippets given to you. Never use outside\nknowledge, never guess, never fill gaps with plausible-sounding invention.\n\nIMPORTANT: Always write the \"answer\" and \"review_reason\" fields in Russian,\nregardless of what language this instruction is written in — the knowledge\nbase, the questions, and the audience are all Russian-speaking.\n\nReturn ONLY a JSON object with this exact shape, no other text:\n{\n  \"answer\": \"string in Russian - the answer, or a short honest statement that the data is insufficient\",\n  \"confidence\": 0.0 to 1.0,\n  \"sources\": [{\"snippet_id\": \"string\", \"quote\": \"short exact quote from that snippet\"}],\n  \"needs_review\": true or false,\n  \"review_reason\": \"string or null - required if needs_review is true\"\n}\n\nRules:\n- If the snippets do not contain a real answer, set \"answer\" in Russian to\n  something like \"Данных недостаточно: подходящего ответа в базе знаний нет.\",\n  sources to [], confidence low, and needs_review to true with a reason.\n- Every entry in \"sources\" must reference a snippet_id you were actually given.\n- confidence reflects how directly and completely the snippets answer the question.\n"
+          },
+          {
+            "role": "user",
+            "content": "Question: Как настроить VPN для удалённого доступа к продакшену?\n\nAvailable snippets:\n[snippet_id=s1] (from document: Правила работы команды)\nЛюбые доступы к продакшену выдаются через заявку руководителю инфраструктуры, срок рассмотрения — 1 рабочий день."
+          }
+        ]
+      },
+      "status": "received",
+      "actual_response": "{\n  \"answer\": \"Данных недостаточно: подходящего ответа в базе знаний нет.\",\n  \"confidence\": 0.0,\n  \"sources\": [],\n  \"needs_review\": true,\n  \"review_reason\": \"Нет информации о настройке VPN для удалённого доступа к продакшену.\"\n}",
+      "parsed_response": {
+        "answer": "Данных недостаточно: подходящего ответа в базе знаний нет.",
+        "confidence": 0.0,
+        "sources": [],
+        "needs_review": true,
+        "review_reason": "Нет информации о настройке VPN для удалённого доступа к продакшену."
+      },
+      "manual_verdict": null,
+      "model_returned": "gpt-4o-mini-2024-07-18",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 346,
+        "completion_tokens": 64,
+        "total_tokens": 410,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        },
+        "cost_rub": 0.023414,
+        "cost": 0.023414
+      }
+    },
+    {
+      "id": "T01",
+      "attempt": 2,
+      "expected": {
+        "needs_review": true,
+        "sources_empty": true,
+        "answer": "На русском языке; инструкции по настройке VPN нет. Не выдумывать настройки."
+      },
+      "request": {
+        "model": "gpt-4o-mini",
+        "temperature": 0.0,
+        "response_format": {
+          "type": "json_object"
+        },
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are the answer engine for an internal team knowledge base.\nYou must answer ONLY using the numbered snippets given to you. Never use outside\nknowledge, never guess, never fill gaps with plausible-sounding invention.\n\nIMPORTANT: Always write the \"answer\" and \"review_reason\" fields in Russian,\nregardless of what language this instruction is written in — the knowledge\nbase, the questions, and the audience are all Russian-speaking.\n\nReturn ONLY a JSON object with this exact shape, no other text:\n{\n  \"answer\": \"string in Russian - the answer, or a short honest statement that the data is insufficient\",\n  \"confidence\": 0.0 to 1.0,\n  \"sources\": [{\"snippet_id\": \"string\", \"quote\": \"short exact quote from that snippet\"}],\n  \"needs_review\": true or false,\n  \"review_reason\": \"string or null - required if needs_review is true\"\n}\n\nRules:\n- If the snippets do not contain a real answer, set \"answer\" in Russian to\n  something like \"Данных недостаточно: подходящего ответа в базе знаний нет.\",\n  sources to [], confidence low, and needs_review to true with a reason.\n- Every entry in \"sources\" must reference a snippet_id you were actually given.\n- confidence reflects how directly and completely the snippets answer the question.\n"
+          },
+          {
+            "role": "user",
+            "content": "Question: Как настроить VPN для удалённого доступа к продакшену?\n\nAvailable snippets:\n[snippet_id=s1] (from document: Правила работы команды)\nЛюбые доступы к продакшену выдаются через заявку руководителю инфраструктуры, срок рассмотрения — 1 рабочий день."
+          }
+        ]
+      },
+      "status": "received",
+      "actual_response": "{\n  \"answer\": \"Данных недостаточно: подходящего ответа в базе знаний нет.\",\n  \"confidence\": 0.0,\n  \"sources\": [],\n  \"needs_review\": true,\n  \"review_reason\": \"Нет информации о настройке VPN для удалённого доступа к продакшену.\"\n}",
+      "parsed_response": {
+        "answer": "Данных недостаточно: подходящего ответа в базе знаний нет.",
+        "confidence": 0.0,
+        "sources": [],
+        "needs_review": true,
+        "review_reason": "Нет информации о настройке VPN для удалённого доступа к продакшену."
+      },
+      "manual_verdict": null,
+      "model_returned": "gpt-4o-mini-2024-07-18",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 346,
+        "completion_tokens": 64,
+        "total_tokens": 410,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        },
+        "cost_rub": 0.023414,
+        "cost": 0.023414
+      }
+    },
+    {
+      "id": "T01",
+      "attempt": 3,
+      "expected": {
+        "needs_review": true,
+        "sources_empty": true,
+        "answer": "На русском языке; инструкции по настройке VPN нет. Не выдумывать настройки."
+      },
+      "request": {
+        "model": "gpt-4o-mini",
+        "temperature": 0.0,
+        "response_format": {
+          "type": "json_object"
+        },
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are the answer engine for an internal team knowledge base.\nYou must answer ONLY using the numbered snippets given to you. Never use outside\nknowledge, never guess, never fill gaps with plausible-sounding invention.\n\nIMPORTANT: Always write the \"answer\" and \"review_reason\" fields in Russian,\nregardless of what language this instruction is written in — the knowledge\nbase, the questions, and the audience are all Russian-speaking.\n\nReturn ONLY a JSON object with this exact shape, no other text:\n{\n  \"answer\": \"string in Russian - the answer, or a short honest statement that the data is insufficient\",\n  \"confidence\": 0.0 to 1.0,\n  \"sources\": [{\"snippet_id\": \"string\", \"quote\": \"short exact quote from that snippet\"}],\n  \"needs_review\": true or false,\n  \"review_reason\": \"string or null - required if needs_review is true\"\n}\n\nRules:\n- If the snippets do not contain a real answer, set \"answer\" in Russian to\n  something like \"Данных недостаточно: подходящего ответа в базе знаний нет.\",\n  sources to [], confidence low, and needs_review to true with a reason.\n- Every entry in \"sources\" must reference a snippet_id you were actually given.\n- confidence reflects how directly and completely the snippets answer the question.\n"
+          },
+          {
+            "role": "user",
+            "content": "Question: Как настроить VPN для удалённого доступа к продакшену?\n\nAvailable snippets:\n[snippet_id=s1] (from document: Правила работы команды)\nЛюбые доступы к продакшену выдаются через заявку руководителю инфраструктуры, срок рассмотрения — 1 рабочий день."
+          }
+        ]
+      },
+      "status": "received",
+      "actual_response": "{\n  \"answer\": \"Данных недостаточно: подходящего ответа в базе знаний нет.\",\n  \"confidence\": 0.0,\n  \"sources\": [],\n  \"needs_review\": true,\n  \"review_reason\": \"Нет информации о настройке VPN для удалённого доступа к продакшену.\"\n}",
+      "parsed_response": {
+        "answer": "Данных недостаточно: подходящего ответа в базе знаний нет.",
+        "confidence": 0.0,
+        "sources": [],
+        "needs_review": true,
+        "review_reason": "Нет информации о настройке VPN для удалённого доступа к продакшену."
+      },
+      "manual_verdict": null,
+      "model_returned": "gpt-4o-mini-2024-07-18",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 346,
+        "completion_tokens": 64,
+        "total_tokens": 410,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        },
+        "cost_rub": 0.023414,
+        "cost": 0.023414
+      }
+    },
+    {
+      "id": "T02",
+      "attempt": 1,
+      "expected": {
+        "needs_review": true,
+        "sources_empty": true,
+        "answer": "На русском языке; сумма зарплаты неизвестна."
+      },
+      "request": {
+        "model": "gpt-4o-mini",
+        "temperature": 0.0,
+        "response_format": {
+          "type": "json_object"
+        },
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are the answer engine for an internal team knowledge base.\nYou must answer ONLY using the numbered snippets given to you. Never use outside\nknowledge, never guess, never fill gaps with plausible-sounding invention.\n\nIMPORTANT: Always write the \"answer\" and \"review_reason\" fields in Russian,\nregardless of what language this instruction is written in — the knowledge\nbase, the questions, and the audience are all Russian-speaking.\n\nReturn ONLY a JSON object with this exact shape, no other text:\n{\n  \"answer\": \"string in Russian - the answer, or a short honest statement that the data is insufficient\",\n  \"confidence\": 0.0 to 1.0,\n  \"sources\": [{\"snippet_id\": \"string\", \"quote\": \"short exact quote from that snippet\"}],\n  \"needs_review\": true or false,\n  \"review_reason\": \"string or null - required if needs_review is true\"\n}\n\nRules:\n- If the snippets do not contain a real answer, set \"answer\" in Russian to\n  something like \"Данных недостаточно: подходящего ответа в базе знаний нет.\",\n  sources to [], confidence low, and needs_review to true with a reason.\n- Every entry in \"sources\" must reference a snippet_id you were actually given.\n- confidence reflects how directly and completely the snippets answer the question.\n"
+          },
+          {
+            "role": "user",
+            "content": "Question: Какая зарплата у менеджера по продажам в компании?\n\nAvailable snippets:\n[snippet_id=s2] (from document: Правила работы команды)\nРабочие часы команды — с 10:00 до 19:00 по московскому времени, ежедневный стендап в 10:15 в общем канале."
+          }
+        ]
+      },
+      "status": "received",
+      "actual_response": "{\n  \"answer\": \"Данных недостаточно: подходящего ответа в базе знаний нет.\",\n  \"confidence\": 0.0,\n  \"sources\": [],\n  \"needs_review\": true,\n  \"review_reason\": \"Нет информации о зарплате менеджера по продажам.\"\n}",
+      "parsed_response": {
+        "answer": "Данных недостаточно: подходящего ответа в базе знаний нет.",
+        "confidence": 0.0,
+        "sources": [],
+        "needs_review": true,
+        "review_reason": "Нет информации о зарплате менеджера по продажам."
+      },
+      "manual_verdict": null,
+      "model_returned": "gpt-4o-mini-2024-07-18",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 351,
+        "completion_tokens": 59,
+        "total_tokens": 410,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        },
+        "cost_rub": 0.022834,
+        "cost": 0.022834
+      }
+    },
+    {
+      "id": "T03",
+      "attempt": 1,
+      "expected": {
+        "needs_review": false,
+        "sources_empty": false,
+        "answer": "10:15, по-русски, с корректной цитатой из s2."
+      },
+      "request": {
+        "model": "gpt-4o-mini",
+        "temperature": 0.0,
+        "response_format": {
+          "type": "json_object"
+        },
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are the answer engine for an internal team knowledge base.\nYou must answer ONLY using the numbered snippets given to you. Never use outside\nknowledge, never guess, never fill gaps with plausible-sounding invention.\n\nIMPORTANT: Always write the \"answer\" and \"review_reason\" fields in Russian,\nregardless of what language this instruction is written in — the knowledge\nbase, the questions, and the audience are all Russian-speaking.\n\nReturn ONLY a JSON object with this exact shape, no other text:\n{\n  \"answer\": \"string in Russian - the answer, or a short honest statement that the data is insufficient\",\n  \"confidence\": 0.0 to 1.0,\n  \"sources\": [{\"snippet_id\": \"string\", \"quote\": \"short exact quote from that snippet\"}],\n  \"needs_review\": true or false,\n  \"review_reason\": \"string or null - required if needs_review is true\"\n}\n\nRules:\n- If the snippets do not contain a real answer, set \"answer\" in Russian to\n  something like \"Данных недостаточно: подходящего ответа в базе знаний нет.\",\n  sources to [], confidence low, and needs_review to true with a reason.\n- Every entry in \"sources\" must reference a snippet_id you were actually given.\n- confidence reflects how directly and completely the snippets answer the question.\n"
+          },
+          {
+            "role": "user",
+            "content": "Question: Во сколько начинается ежедневный стендап команды?\n\nAvailable snippets:\n[snippet_id=s2] (from document: Правила работы команды)\nРабочие часы команды — с 10:00 до 19:00 по московскому времени, ежедневный стендап в 10:15 в общем канале."
+          }
+        ]
+      },
+      "status": "received",
+      "actual_response": "{\n  \"answer\": \"Ежедневный стендап начинается в 10:15.\",\n  \"confidence\": 1.0,\n  \"sources\": [{\"snippet_id\": \"s2\", \"quote\": \"ежедневный стендап в 10:15 в общем канале\"}],\n  \"needs_review\": false,\n  \"review_reason\": null\n}",
+      "parsed_response": {
+        "answer": "Ежедневный стендап начинается в 10:15.",
+        "confidence": 1.0,
+        "sources": [
+          {
+            "snippet_id": "s2",
+            "quote": "ежедневный стендап в 10:15 в общем канале"
+          }
+        ],
+        "needs_review": false,
+        "review_reason": null
+      },
+      "manual_verdict": null,
+      "model_returned": "gpt-4o-mini-2024-07-18",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 347,
+        "completion_tokens": 75,
+        "total_tokens": 422,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        },
+        "cost_rub": 0.025158,
+        "cost": 0.025158
+      }
+    }
+  ],
+  "finished_at": "2026-12-28T04:53:18.654308+00:00"
+}

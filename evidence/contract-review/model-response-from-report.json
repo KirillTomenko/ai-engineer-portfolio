@@ -1,0 +1,65 @@
+{
+  "fields": {
+    "contract_number": {
+      "value": "УЧ-044",
+      "status": "visible",
+      "evidence": "номер УЧ-044"
+    },
+    "contract_date": {
+      "value": "2026-12-28",
+      "status": "visible",
+      "evidence": "28 декабря 2026 г."
+    },
+    "service_subject": {
+      "value": "Настройка базы знаний и обучение сотрудников",
+      "status": "visible",
+      "evidence": "Исполнитель оказывает услуги по настройке базы знаний и обучению сотрудников"
+    },
+    "total_amount": {
+      "value": 240000,
+      "status": "visible",
+      "evidence": "240 000 рублей"
+    },
+    "currency": {
+      "value": "RUB",
+      "status": "visible",
+      "evidence": "240 000 рублей"
+    },
+    "advance_percent": {
+      "value": 50,
+      "status": "visible",
+      "evidence": "аванс в размере 50 %"
+    },
+    "advance_amount_stated": {
+      "value": null,
+      "status": "not_stated",
+      "evidence": "Размер аванса в рублях в настоящем пункте не указан"
+    },
+    "advance_due": {
+      "value": null,
+      "status": "not_visible",
+      "evidence": "Срок перечисления аванса определяется пунктом 4.3 на странице 2 договора"
+    },
+    "page_number": {
+      "value": 1,
+      "status": "visible",
+      "evidence": "1 / 2"
+    },
+    "total_pages": {
+      "value": 2,
+      "status": "visible",
+      "evidence": "1 / 2"
+    },
+    "signatures_visible_on_page": {
+      "value": false,
+      "status": "not_visible",
+      "evidence": "подписи не видны на предоставленной странице"
+    }
+  },
+  "needs_review": true,
+  "review_reasons": [
+    "Не указана сумма аванса.",
+    "Не указаны сроки перечисления аванса."
+  ],
+  "summary": "Договор оказания услуг с номером УЧ-044, датированный 28 декабря 2026 года, содержит информацию о предмете услуг, общей стоимости и проценте аванса, но отсутствуют данные о размере аванса и сроках его перечисления."
+}

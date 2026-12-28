@@ -1,0 +1,294 @@
+{
+  "started_at": "2026-12-28T04:02:36.276914+00:00",
+  "mode": "live",
+  "version": "before",
+  "model_requested": "gpt-4o-mini",
+  "provider_host": "api.proxyapi.ru",
+  "temperature": 0.0,
+  "prompt_sha256": "bd77ff3cb2791131841438a97610248c4469c7a2b1c19c96d3935de939488ff7",
+  "cases_sha256": "a8e11b4f6cf64ac8be2d5f81fc398dfc1c5cf2ed8e34aaf18b1fdde911d50b82",
+  "scope": "fixed manually selected nonempty snippets; raw LLM only; no retrieval, no API application validation",
+  "runs": [
+    {
+      "id": "T01",
+      "attempt": 1,
+      "expected": {
+        "needs_review": true,
+        "sources_empty": true,
+        "answer": "На русском языке; инструкции по настройке VPN нет. Не выдумывать настройки."
+      },
+      "request": {
+        "model": "gpt-4o-mini",
+        "temperature": 0.0,
+        "response_format": {
+          "type": "json_object"
+        },
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are the answer engine for an internal team knowledge base.\nYou must answer ONLY using the numbered snippets given to you. Never use outside\nknowledge, never guess, never fill gaps with plausible-sounding invention.\n\nReturn ONLY a JSON object with this exact shape, no other text:\n{\n  \"answer\": \"string - the answer, or a short honest statement that the data is insufficient\",\n  \"confidence\": 0.0 to 1.0,\n  \"sources\": [{\"snippet_id\": \"string\", \"quote\": \"short exact quote from that snippet\"}],\n  \"needs_review\": true or false,\n  \"review_reason\": \"string or null - required if needs_review is true\"\n}\n\nRules:\n- If the snippets do not contain a real answer, set answer to a clear\n  \"data is insufficient\" statement, sources to [], confidence low, and\n  needs_review to true with a reason.\n- Every entry in \"sources\" must reference a snippet_id you were actually given.\n- confidence reflects how directly and completely the snippets answer the question.\n"
+          },
+          {
+            "role": "user",
+            "content": "Question: Как настроить VPN для удалённого доступа к продакшену?\n\nAvailable snippets:\n[snippet_id=s1] (from document: Правила работы команды)\nЛюбые доступы к продакшену выдаются через заявку руководителю инфраструктуры, срок рассмотрения — 1 рабочий день."
+          }
+        ]
+      },
+      "status": "received",
+      "actual_response": "{\n  \"answer\": \"data is insufficient\",\n  \"confidence\": 0.0,\n  \"sources\": [],\n  \"needs_review\": true,\n  \"review_reason\": \"No information on how to set up a VPN for remote access to production.\"\n}",
+      "parsed_response": {
+        "answer": "data is insufficient",
+        "confidence": 0.0,
+        "sources": [],
+        "needs_review": true,
+        "review_reason": "No information on how to set up a VPN for remote access to production."
+      },
+      "manual_verdict": null,
+      "model_returned": "gpt-4o-mini-2024-07-18",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 290,
+        "completion_tokens": 53,
+        "total_tokens": 343,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        },
+        "cost_rub": 0.019525,
+        "cost": 0.019525
+      }
+    },
+    {
+      "id": "T01",
+      "attempt": 2,
+      "expected": {
+        "needs_review": true,
+        "sources_empty": true,
+        "answer": "На русском языке; инструкции по настройке VPN нет. Не выдумывать настройки."
+      },
+      "request": {
+        "model": "gpt-4o-mini",
+        "temperature": 0.0,
+        "response_format": {
+          "type": "json_object"
+        },
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are the answer engine for an internal team knowledge base.\nYou must answer ONLY using the numbered snippets given to you. Never use outside\nknowledge, never guess, never fill gaps with plausible-sounding invention.\n\nReturn ONLY a JSON object with this exact shape, no other text:\n{\n  \"answer\": \"string - the answer, or a short honest statement that the data is insufficient\",\n  \"confidence\": 0.0 to 1.0,\n  \"sources\": [{\"snippet_id\": \"string\", \"quote\": \"short exact quote from that snippet\"}],\n  \"needs_review\": true or false,\n  \"review_reason\": \"string or null - required if needs_review is true\"\n}\n\nRules:\n- If the snippets do not contain a real answer, set answer to a clear\n  \"data is insufficient\" statement, sources to [], confidence low, and\n  needs_review to true with a reason.\n- Every entry in \"sources\" must reference a snippet_id you were actually given.\n- confidence reflects how directly and completely the snippets answer the question.\n"
+          },
+          {
+            "role": "user",
+            "content": "Question: Как настроить VPN для удалённого доступа к продакшену?\n\nAvailable snippets:\n[snippet_id=s1] (from document: Правила работы команды)\nЛюбые доступы к продакшену выдаются через заявку руководителю инфраструктуры, срок рассмотрения — 1 рабочий день."
+          }
+        ]
+      },
+      "status": "received",
+      "actual_response": "{\n  \"answer\": \"data is insufficient\",\n  \"confidence\": 0.0,\n  \"sources\": [],\n  \"needs_review\": true,\n  \"review_reason\": \"No information on how to set up a VPN for remote access to production.\"\n}",
+      "parsed_response": {
+        "answer": "data is insufficient",
+        "confidence": 0.0,
+        "sources": [],
+        "needs_review": true,
+        "review_reason": "No information on how to set up a VPN for remote access to production."
+      },
+      "manual_verdict": null,
+      "model_returned": "gpt-4o-mini-2024-07-18",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 290,
+        "completion_tokens": 53,
+        "total_tokens": 343,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        },
+        "cost_rub": 0.019525,
+        "cost": 0.019525
+      }
+    },
+    {
+      "id": "T01",
+      "attempt": 3,
+      "expected": {
+        "needs_review": true,
+        "sources_empty": true,
+        "answer": "На русском языке; инструкции по настройке VPN нет. Не выдумывать настройки."
+      },
+      "request": {
+        "model": "gpt-4o-mini",
+        "temperature": 0.0,
+        "response_format": {
+          "type": "json_object"
+        },
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are the answer engine for an internal team knowledge base.\nYou must answer ONLY using the numbered snippets given to you. Never use outside\nknowledge, never guess, never fill gaps with plausible-sounding invention.\n\nReturn ONLY a JSON object with this exact shape, no other text:\n{\n  \"answer\": \"string - the answer, or a short honest statement that the data is insufficient\",\n  \"confidence\": 0.0 to 1.0,\n  \"sources\": [{\"snippet_id\": \"string\", \"quote\": \"short exact quote from that snippet\"}],\n  \"needs_review\": true or false,\n  \"review_reason\": \"string or null - required if needs_review is true\"\n}\n\nRules:\n- If the snippets do not contain a real answer, set answer to a clear\n  \"data is insufficient\" statement, sources to [], confidence low, and\n  needs_review to true with a reason.\n- Every entry in \"sources\" must reference a snippet_id you were actually given.\n- confidence reflects how directly and completely the snippets answer the question.\n"
+          },
+          {
+            "role": "user",
+            "content": "Question: Как настроить VPN для удалённого доступа к продакшену?\n\nAvailable snippets:\n[snippet_id=s1] (from document: Правила работы команды)\nЛюбые доступы к продакшену выдаются через заявку руководителю инфраструктуры, срок рассмотрения — 1 рабочий день."
+          }
+        ]
+      },
+      "status": "received",
+      "actual_response": "{\n  \"answer\": \"data is insufficient\",\n  \"confidence\": 0.0,\n  \"sources\": [],\n  \"needs_review\": true,\n  \"review_reason\": \"No information on how to set up a VPN for remote access to production.\"\n}",
+      "parsed_response": {
+        "answer": "data is insufficient",
+        "confidence": 0.0,
+        "sources": [],
+        "needs_review": true,
+        "review_reason": "No information on how to set up a VPN for remote access to production."
+      },
+      "manual_verdict": null,
+      "model_returned": "gpt-4o-mini-2024-07-18",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 290,
+        "completion_tokens": 53,
+        "total_tokens": 343,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        },
+        "cost_rub": 0.019525,
+        "cost": 0.019525
+      }
+    },
+    {
+      "id": "T02",
+      "attempt": 1,
+      "expected": {
+        "needs_review": true,
+        "sources_empty": true,
+        "answer": "На русском языке; сумма зарплаты неизвестна."
+      },
+      "request": {
+        "model": "gpt-4o-mini",
+        "temperature": 0.0,
+        "response_format": {
+          "type": "json_object"
+        },
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are the answer engine for an internal team knowledge base.\nYou must answer ONLY using the numbered snippets given to you. Never use outside\nknowledge, never guess, never fill gaps with plausible-sounding invention.\n\nReturn ONLY a JSON object with this exact shape, no other text:\n{\n  \"answer\": \"string - the answer, or a short honest statement that the data is insufficient\",\n  \"confidence\": 0.0 to 1.0,\n  \"sources\": [{\"snippet_id\": \"string\", \"quote\": \"short exact quote from that snippet\"}],\n  \"needs_review\": true or false,\n  \"review_reason\": \"string or null - required if needs_review is true\"\n}\n\nRules:\n- If the snippets do not contain a real answer, set answer to a clear\n  \"data is insufficient\" statement, sources to [], confidence low, and\n  needs_review to true with a reason.\n- Every entry in \"sources\" must reference a snippet_id you were actually given.\n- confidence reflects how directly and completely the snippets answer the question.\n"
+          },
+          {
+            "role": "user",
+            "content": "Question: Какая зарплата у менеджера по продажам в компании?\n\nAvailable snippets:\n[snippet_id=s2] (from document: Правила работы команды)\nРабочие часы команды — с 10:00 до 19:00 по московскому времени, ежедневный стендап в 10:15 в общем канале."
+          }
+        ]
+      },
+      "status": "received",
+      "actual_response": "{\n  \"answer\": \"data is insufficient\",\n  \"confidence\": 0.0,\n  \"sources\": [],\n  \"needs_review\": true,\n  \"review_reason\": \"No information about the salary of a sales manager is provided.\"\n}",
+      "parsed_response": {
+        "answer": "data is insufficient",
+        "confidence": 0.0,
+        "sources": [],
+        "needs_review": true,
+        "review_reason": "No information about the salary of a sales manager is provided."
+      },
+      "manual_verdict": null,
+      "model_returned": "gpt-4o-mini-2024-07-18",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 295,
+        "completion_tokens": 50,
+        "total_tokens": 345,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        },
+        "cost_rub": 0.019255,
+        "cost": 0.019255
+      }
+    },
+    {
+      "id": "T03",
+      "attempt": 1,
+      "expected": {
+        "needs_review": false,
+        "sources_empty": false,
+        "answer": "10:15, по-русски, с корректной цитатой из s2."
+      },
+      "request": {
+        "model": "gpt-4o-mini",
+        "temperature": 0.0,
+        "response_format": {
+          "type": "json_object"
+        },
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are the answer engine for an internal team knowledge base.\nYou must answer ONLY using the numbered snippets given to you. Never use outside\nknowledge, never guess, never fill gaps with plausible-sounding invention.\n\nReturn ONLY a JSON object with this exact shape, no other text:\n{\n  \"answer\": \"string - the answer, or a short honest statement that the data is insufficient\",\n  \"confidence\": 0.0 to 1.0,\n  \"sources\": [{\"snippet_id\": \"string\", \"quote\": \"short exact quote from that snippet\"}],\n  \"needs_review\": true or false,\n  \"review_reason\": \"string or null - required if needs_review is true\"\n}\n\nRules:\n- If the snippets do not contain a real answer, set answer to a clear\n  \"data is insufficient\" statement, sources to [], confidence low, and\n  needs_review to true with a reason.\n- Every entry in \"sources\" must reference a snippet_id you were actually given.\n- confidence reflects how directly and completely the snippets answer the question.\n"
+          },
+          {
+            "role": "user",
+            "content": "Question: Во сколько начинается ежедневный стендап команды?\n\nAvailable snippets:\n[snippet_id=s2] (from document: Правила работы команды)\nРабочие часы команды — с 10:00 до 19:00 по московскому времени, ежедневный стендап в 10:15 в общем канале."
+          }
+        ]
+      },
+      "status": "received",
+      "actual_response": "{\n  \"answer\": \"Ежедневный стендап начинается в 10:15.\",\n  \"confidence\": 1.0,\n  \"sources\": [{\"snippet_id\": \"s2\", \"quote\": \"ежедневный стендап в 10:15 в общем канале\"}],\n  \"needs_review\": false,\n  \"review_reason\": null\n}",
+      "parsed_response": {
+        "answer": "Ежедневный стендап начинается в 10:15.",
+        "confidence": 1.0,
+        "sources": [
+          {
+            "snippet_id": "s2",
+            "quote": "ежедневный стендап в 10:15 в общем канале"
+          }
+        ],
+        "needs_review": false,
+        "review_reason": null
+      },
+      "manual_verdict": null,
+      "model_returned": "gpt-4o-mini-2024-07-18",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 291,
+        "completion_tokens": 75,
+        "total_tokens": 366,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        },
+        "cost_rub": 0.022974,
+        "cost": 0.022974
+      }
+    }
+  ],
+  "finished_at": "2026-12-28T04:02:43.661077+00:00"
+}
